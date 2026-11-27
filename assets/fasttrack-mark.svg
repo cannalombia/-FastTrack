@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#ffb46b" d="M15 3h39a7 7 0 0 1 7 7v34L48 61H10a7 7 0 0 1-7-7V20Z"/>
+  <!-- A freight cab and two wheels are cut into a forward-leaning FT monogram. -->
+  <g fill="#192820">
+    <path d="M16 16h22l-3 7H22l-2 5h12l-3 7H18l-4 10H6z"/>
+    <path fill-rule="evenodd" d="M41 16h15l-3 7h-6l-2 5h6l5 8-4 9H27l9-22h2zm2 17-3 7h10l1-3-3-4z"/>
+    <circle cx="22" cy="47" r="4"/><circle cx="45" cy="47" r="4"/>
+  </g>
+</svg>

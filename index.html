@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#191c19" />
+    <meta
+      name="description"
+      content="FastTrack's interactive dispatch workspace for monitoring shipments and responding to delivery delays."
+    />
+    <title>FastTrack | Delivery Monitoring Dashboard</title>
+    <link rel="icon" href="./assets/fasttrack-mark.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to dashboard</a>
+    <!-- Fixed navigation, with a compact disclosure menu on smaller screens. -->
+    <header>
+      <div class="bar">
+        <a class="brand" href="#dashboard" aria-label="FastTrack home"
+          ><img
+            src="./assets/fasttrack-mark.svg"
+            width="37"
+            height="37"
+            alt=""
+          /><span>Fast<span class="word-tail">Track</span></span></a
+        >
+        <nav aria-label="Main navigation" id="nav">
+          <a class="active" href="#dashboard">Dashboard</a
+          ><a href="#shipments">Shipments</a><a href="#alerts">Alerts</a
+          ><a href="#about">About</a>
+        </nav>
+        <div class="tools">
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              id="search"
+              type="search"
+              placeholder="Search shipments"
+              aria-label="Search shipments" /></label
+          ><button
+            class="iconbtn"
+            id="theme"
+            aria-label="Switch to dark mode"
+          ></button
+          ><button
+            class="iconbtn"
+            id="menu"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Open navigation"
+          >
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section id="dashboard" aria-labelledby="title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="rule"></span> DISPATCH CONTROL</p>
+            <h1 id="title">Delivery Monitoring<br />Dashboard<span>.</span></h1>
+            <p>Track shipments, spot delays and keep deliveries moving.</p>
+            <button id="show-brief" class="brief-btn">
+              <i data-icon="book"></i> Questions &amp; Solutions
+            </button>
+          </div>
+          <span class="live"><b></b> Live simulation</span>
+        </div>
+        <div class="kpis" id="kpis" aria-label="Shipment totals"></div>
+      </section>
+      <div class="workspace">
+        <section class="panel board" id="shipments">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">SHIPMENT MONITOR</p>
+              <h2>Shipment board</h2>
+            </div>
+            <label class="sort"
+              ><i data-icon="sort"></i
+              ><select id="sort" aria-label="Sort shipments">
+                <option value="priority">Priority first</option>
+                <option value="eta">Earliest ETA</option>
+                <option value="id">Shipment ID</option>
+              </select></label
+            >
+          </div>
+          <div
+            id="filters"
+            class="filters"
+            role="group"
+            aria-label="Filter by shipment status"
+          ></div>
+          <div class="labels" aria-hidden="true">
+            <span>Shipment / Client</span><span>Route</span
+            ><span>Status / Progress</span><span></span>
+          </div>
+          <div id="rows"></div>
+          <p class="board-foot" id="count" aria-live="polite"></p>
+        </section>
+        <aside>
+          <section class="panel queue">
+            <div class="panel-head">
+              <div>
+                <p class="kicker">DISPATCH FOCUS</p>
+                <h2>Priority Queue</h2>
+              </div>
+              <i class="queue-icon" data-icon="layers"></i>
+            </div>
+            <div id="queue"></div>
+          </section>
+          <section class="alert-panel" id="alerts">
+            <p class="kicker"><i data-icon="alert"></i> DELAY ALERTS</p>
+            <div id="alert-list"></div>
+          </section>
+        </aside>
+      </div>
+      <section id="about">
+        <p class="kicker">IMPROVEMENT PLAN</p>
+        <h2>Our Solution</h2>
+        <div class="solutions" id="solutions"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="credits">
+        <span
+          class="sena"
+          role="img"
+          aria-label="SENA institutional logo placeholder"
+          >SENA</span
+        >
+        <div>
+          Developed by: <strong>Andrés Felipe Pinzón del Valle</strong
+          ><br />Cohort (Ficha): 3349882
+        </div>
+        <div>
+          Program: English V<br />Instructor: Yuliana Catherine López
+          Aristizábal
+        </div>
+      </div>
+    </footer>
+    <!-- Native dialog provides focus trapping, Escape and modal semantics. -->
+    <dialog id="drawer" aria-labelledby="detail-title">
+      <div class="drawer-head">
+        <div>
+          <p class="kicker">SHIPMENT DETAILS</p>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button class="iconbtn" id="close" aria-label="Close shipment details">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <dialog id="brief" aria-labelledby="brief-title">
+      <div class="drawer-head">
+        <div>
+          <p class="kicker">CLIENT REQUIREMENTS</p>
+          <h2 id="brief-title">Questions &amp; Solutions</h2>
+        </div>
+        <button
+          class="iconbtn"
+          id="close-brief"
+          aria-label="Close questions and solutions"
+        >
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="answers"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
